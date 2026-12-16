@@ -1,0 +1,19 @@
+# Render Blueprint - deploys this portfolio as a static site.
+# https://render.com/docs/blueprint-spec
+#
+# Usage: connect this repo in the Render dashboard (same account as the
+# edusphere-lms and securebank services) and it will auto-detect this file,
+# or run `render blueprint deploy`.
+
+services:
+  - type: web
+    name: portfolio
+    runtime: static
+    repo: https://github.com/asok502/portfolio
+    buildCommand: ""
+    staticPublishPath: .
+    pullRequestPreviewsEnabled: false
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
