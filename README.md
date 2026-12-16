@@ -1,16 +1,22 @@
 # Personal Portfolio
 
-A fast, framework-free personal portfolio site — plain HTML, CSS and vanilla
-JS, no build step required. Dark theme, animated gradient background, scroll
-reveal animations, animated stat counters, and a responsive layout with a
-mobile nav.
+A 3D flythrough portfolio. Scrolling drives a Three.js camera along a path
+through a starfield — past glowing nebulae, three project "planets", a
+skills constellation and a timeline of nodes — while the real resume content
+floats over it in glass panels. No build step: plain HTML/CSS/JS plus
+Three.js loaded from a CDN via an import map.
+
+Falls back to a static CSS background (no WebGL, no motion) automatically
+when the browser lacks WebGL support or the visitor has requested reduced
+motion — the page and its content stay fully usable either way.
 
 ## Structure
 
 ```
-index.html      Markup for every section (hero, about, skills, projects, experience, contact)
-css/style.css   Design tokens, layout, animations, responsive rules
-js/main.js      Nav toggle, scroll reveal, counters, contact form handling
+index.html      Markup for every zone (hero, about, skills, projects, experience, contact)
+css/style.css   Design tokens, layout, glass panels, animations, responsive rules
+js/scene.js     Three.js scene: starfield, nebulae, planets, timeline, scroll-driven camera
+js/main.js      Nav toggle, active-zone tracking, scroll reveal, counters, contact form
 ```
 
 ## Customize it

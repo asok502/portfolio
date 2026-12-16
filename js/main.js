@@ -41,6 +41,38 @@
     toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
   }
 
+  // Active nav link + scroll progress rail, based on which zone is centered
+  const zones = Array.from(document.querySelectorAll('[data-zone]')).filter((el) => el.tagName === 'SECTION');
+  const navLinkEls = Array.from(document.querySelectorAll('.nav-link[data-zone]'));
+  const rail = document.createElement('div');
+  rail.className = 'scroll-rail';
+  rail.setAttribute('aria-hidden', 'true');
+  zones.forEach((zone) => {
+    const dot = document.createElement('a');
+    dot.href = `#${zone.id}`;
+    dot.dataset.zone = zone.dataset.zone;
+    rail.appendChild(dot);
+  });
+  document.body.appendChild(rail);
+  const railDots = Array.from(rail.children);
+
+  const setActiveZone = (name) => {
+    navLinkEls.forEach((link) => link.classList.toggle('active', link.dataset.zone === name));
+    railDots.forEach((dot) => dot.classList.toggle('active', dot.dataset.zone === name));
+  };
+
+  if ('IntersectionObserver' in window && zones.length) {
+    const zoneObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveZone(entry.target.dataset.zone);
+        });
+      },
+      { threshold: 0.5 },
+    );
+    zones.forEach((zone) => zoneObserver.observe(zone));
+  }
+
   // Scroll reveal
   const revealEls = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {

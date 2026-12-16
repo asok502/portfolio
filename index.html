@@ -4,28 +4,44 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Ashok Mamidi — Java Full Stack Developer</title>
-<meta name="description" content="Portfolio of Ashok Mamidi, a Java full-stack developer (Spring Boot, Angular, SAP integration) building EduSphere, SecureBank and an internal GenAI assistant." />
+<meta name="description" content="Portfolio of Ashok Mamidi, a Java full-stack developer (Spring Boot, Angular, SAP integration) building EduSphere, SecureBank and an internal GenAI assistant. A 3D flythrough portfolio." />
 <link rel="icon" href="data:," />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="css/style.css" />
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+  }
+}
+</script>
 </head>
 <body>
 
+<!-- Fixed 3D backdrop: a camera flythrough through a starfield, driven by page scroll -->
+<canvas id="webgl" aria-hidden="true"></canvas>
+<div class="scene-fallback" id="sceneFallback" aria-hidden="true"></div>
+
+<div id="loader" class="loader">
+  <div class="loader-inner">
+    <div class="loader-ring"></div>
+    <p>Entering Ashok's universe…</p>
+  </div>
+</div>
+
 <div class="noise-overlay" aria-hidden="true"></div>
-<div class="blob blob-a" aria-hidden="true"></div>
-<div class="blob blob-b" aria-hidden="true"></div>
 
 <header class="nav" id="nav">
   <div class="nav-inner">
     <a href="#home" class="brand">AM<span>.</span></a>
     <nav class="nav-links" id="navLinks">
-      <a href="#about" class="nav-link">About</a>
-      <a href="#skills" class="nav-link">Skills</a>
-      <a href="#projects" class="nav-link">Projects</a>
-      <a href="#experience" class="nav-link">Experience</a>
-      <a href="#contact" class="nav-link">Contact</a>
+      <a href="#about" class="nav-link" data-zone="about">About</a>
+      <a href="#skills" class="nav-link" data-zone="skills">Skills</a>
+      <a href="#projects" class="nav-link" data-zone="projects">Projects</a>
+      <a href="#experience" class="nav-link" data-zone="experience">Experience</a>
+      <a href="#contact" class="nav-link" data-zone="contact">Contact</a>
     </nav>
     <a href="#contact" class="btn btn-ghost nav-cta">Let's talk</a>
     <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
@@ -36,9 +52,9 @@
 
 <main>
 
-  <!-- HERO -->
-  <section class="hero" id="home">
-    <div class="hero-inner reveal">
+  <!-- HERO / HOME -->
+  <section class="zone" id="home" data-zone="home">
+    <div class="zone-inner hero-inner reveal">
       <div class="hero-photo-wrap">
         <img src="assets/ashok-photo.png" alt="Portrait of Ashok Mamidi" class="hero-photo" />
       </div>
@@ -75,16 +91,16 @@
         </div>
       </div>
     </div>
-    <div class="scroll-cue" aria-hidden="true"><span></span></div>
+    <div class="scroll-cue" aria-hidden="true"><span></span><em>scroll to fly through</em></div>
   </section>
 
   <!-- ABOUT -->
-  <section class="section" id="about">
-    <div class="section-inner">
-      <p class="section-kicker">About</p>
+  <section class="zone" id="about" data-zone="about">
+    <div class="zone-inner">
+      <p class="section-kicker">About · 01</p>
       <h2 class="section-title">Engineer who cares about the last 10%.</h2>
       <div class="about-grid">
-        <p class="about-text reveal">
+        <p class="about-text reveal glass-panel">
           I'm a Java full-stack developer based in Chennai, India, currently
           leading backend development of SAP-integrated platforms — an MIS and
           a Purchase Requisition system — for a pharmaceutical manufacturer,
@@ -96,7 +112,7 @@
           + <strong>PostgreSQL/SQL Server</strong> back ends, containerized
           with Docker.
         </p>
-        <ul class="about-list reveal">
+        <ul class="about-list reveal glass-panel">
           <li><span>🔐</span> Secure REST APIs with Spring Security, JWT, OAuth2 and RBAC, audit trails included.</li>
           <li><span>⚡</span> SQL performance tuning — cut core API latency by 30% through query/index optimization.</li>
           <li><span>🏭</span> Enterprise integration — SAP, LMS and DMS systems, customized per client without forking core code.</li>
@@ -107,30 +123,30 @@
   </section>
 
   <!-- SKILLS -->
-  <section class="section section-alt" id="skills">
-    <div class="section-inner">
-      <p class="section-kicker">Skills</p>
+  <section class="zone" id="skills" data-zone="skills">
+    <div class="zone-inner">
+      <p class="section-kicker">Skills · 02</p>
       <h2 class="section-title">Tools I reach for.</h2>
       <div class="skills-grid">
-        <div class="skill-card reveal">
+        <div class="skill-card reveal glass-panel">
           <h3>Backend</h3>
           <div class="tags">
             <span>Java 21</span><span>Spring Boot 3.x</span><span>Spring MVC</span><span>Spring Data JPA</span><span>Hibernate</span><span>Microservices</span>
           </div>
         </div>
-        <div class="skill-card reveal">
+        <div class="skill-card reveal glass-panel">
           <h3>Frontend</h3>
           <div class="tags">
             <span>Angular 16+</span><span>TypeScript</span><span>Angular Material</span><span>HTML5</span><span>CSS3</span>
           </div>
         </div>
-        <div class="skill-card reveal">
+        <div class="skill-card reveal glass-panel">
           <h3>Data &amp; Security</h3>
           <div class="tags">
             <span>PostgreSQL</span><span>SQL Server</span><span>Query Tuning</span><span>Spring Security</span><span>JWT / OAuth2</span><span>RBAC</span>
           </div>
         </div>
-        <div class="skill-card reveal">
+        <div class="skill-card reveal glass-panel">
           <h3>AI &amp; Integration</h3>
           <div class="tags">
             <span>Spring AI</span><span>RAG</span><span>pgvector</span><span>Ollama</span><span>SAP Integration</span><span>Docker</span>
@@ -141,12 +157,12 @@
   </section>
 
   <!-- PROJECTS -->
-  <section class="section" id="projects">
-    <div class="section-inner">
-      <p class="section-kicker">Projects</p>
-      <h2 class="section-title">Things I've shipped.</h2>
+  <section class="zone" id="projects" data-zone="projects">
+    <div class="zone-inner">
+      <p class="section-kicker">Projects · 03</p>
+      <h2 class="section-title">Three worlds I've built.</h2>
 
-      <div class="project-card reveal">
+      <div class="project-card reveal glass-panel">
         <div class="project-media project-media-edusphere" aria-hidden="true">
           <span class="project-mark">EduSphere</span>
         </div>
@@ -167,7 +183,7 @@
         </div>
       </div>
 
-      <div class="project-card reverse reveal">
+      <div class="project-card reverse reveal glass-panel">
         <div class="project-media project-media-securebank" aria-hidden="true">
           <span class="project-mark">SecureBank</span>
         </div>
@@ -188,7 +204,7 @@
         </div>
       </div>
 
-      <div class="project-card reveal">
+      <div class="project-card reveal glass-panel">
         <div class="project-media project-media-superai" aria-hidden="true">
           <span class="project-mark">Super AI</span>
         </div>
@@ -214,12 +230,12 @@
   </section>
 
   <!-- EXPERIENCE -->
-  <section class="section section-alt" id="experience">
-    <div class="section-inner">
-      <p class="section-kicker">Experience</p>
-      <h2 class="section-title">How I got here.</h2>
+  <section class="zone" id="experience" data-zone="experience">
+    <div class="zone-inner">
+      <p class="section-kicker">Experience · 04</p>
+      <h2 class="section-title">The path that got me here.</h2>
       <div class="timeline">
-        <div class="timeline-item reveal">
+        <div class="timeline-item reveal glass-panel">
           <div class="timeline-dot"></div>
           <div class="timeline-content">
             <span class="timeline-date">12/2024 — Present</span>
@@ -234,7 +250,7 @@
             </p>
           </div>
         </div>
-        <div class="timeline-item reveal">
+        <div class="timeline-item reveal glass-panel">
           <div class="timeline-dot"></div>
           <div class="timeline-content">
             <span class="timeline-date">04/2023 — 12/2024</span>
@@ -248,7 +264,7 @@
             </p>
           </div>
         </div>
-        <div class="timeline-item reveal">
+        <div class="timeline-item reveal glass-panel">
           <div class="timeline-dot"></div>
           <div class="timeline-content">
             <span class="timeline-date">09/2022 — 03/2023</span>
@@ -261,7 +277,7 @@
             </p>
           </div>
         </div>
-        <div class="timeline-item reveal">
+        <div class="timeline-item reveal glass-panel">
           <div class="timeline-dot"></div>
           <div class="timeline-content">
             <span class="timeline-date">2015 — 2018</span>
@@ -274,17 +290,17 @@
   </section>
 
   <!-- CONTACT -->
-  <section class="section contact" id="contact">
-    <div class="section-inner">
-      <p class="section-kicker">Contact</p>
-      <h2 class="section-title">Let's build something together.</h2>
+  <section class="zone contact" id="contact" data-zone="contact">
+    <div class="zone-inner">
+      <p class="section-kicker">Contact · 05</p>
+      <h2 class="section-title">You've arrived. Let's build something together.</h2>
       <p class="contact-sub">
         Open to full-stack roles and freelance projects. Reach out directly, or
         send a note below.
       </p>
 
       <div class="contact-grid">
-        <form class="contact-form reveal" id="contactForm">
+        <form class="contact-form reveal glass-panel" id="contactForm">
           <div class="form-row">
             <label for="name">Name</label>
             <input type="text" id="name" name="name" required placeholder="Your name" />
@@ -301,7 +317,7 @@
           <p class="form-note" id="formNote"></p>
         </form>
 
-        <div class="contact-links reveal">
+        <div class="contact-links reveal glass-panel">
           <a href="mailto:ashokmamidi709@gmail.com" class="contact-link">
             <span class="contact-link-icon">✉</span>
             <span>
@@ -346,11 +362,12 @@
 
 <footer class="footer">
   <div class="footer-inner">
-    <span>© <span id="year"></span> Ashok Mamidi · Chennai, India. Built with HTML, CSS &amp; a lot of coffee.</span>
+    <span>© <span id="year"></span> Ashok Mamidi · Chennai, India. Built with HTML, CSS, Three.js &amp; a lot of coffee.</span>
     <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
   </div>
 </footer>
 
+<script type="module" src="js/scene.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
