@@ -90,6 +90,23 @@ img { max-width: 100%; display: block; }
 }
 .scene-fallback.active { display: block; }
 
+/* Dims the 3D scene uniformly so the real content and the hero photo stay
+   the visual focus -- the scene reads as an atmosphere behind them, not a
+   competing foreground. */
+.scene-dim {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(4, 4, 10, 0.55) 0%,
+    rgba(4, 4, 10, 0.35) 20%,
+    rgba(4, 4, 10, 0.4) 60%,
+    rgba(4, 4, 10, 0.6) 100%
+  );
+}
+
 .loader {
   position: fixed;
   inset: 0;
@@ -122,13 +139,13 @@ img { max-width: 100%; display: block; }
 .noise-overlay {
   position: fixed;
   inset: 0;
-  z-index: 1;
+  z-index: 2;
   pointer-events: none;
   background-image: radial-gradient(rgba(255,255,255,0.02) 1px, transparent 1px);
   background-size: 3px 3px;
 }
 
-main, header, footer { position: relative; z-index: 2; }
+main, header, footer { position: relative; z-index: 3; }
 
 /* Glass panels -- content floating over the 3D scene */
 .glass-panel {
@@ -314,13 +331,13 @@ main, header, footer { position: relative; z-index: 2; }
   border-radius: 50%;
 }
 .hero-photo-wrap {
-  width: 128px;
-  height: 128px;
+  width: 148px;
+  height: 148px;
   margin: 0 auto 1.6rem;
   border-radius: 50%;
-  padding: 3px;
+  padding: 4px;
   background: var(--gradient-brand);
-  box-shadow: var(--shadow-glow);
+  box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.3), 0 0 60px rgba(139, 92, 246, 0.5), 0 0 110px rgba(34, 211, 238, 0.25);
 }
 .hero-photo {
   width: 100%;
@@ -548,6 +565,34 @@ main, header, footer { position: relative; z-index: 2; }
   font-style: italic;
 }
 
+/* Achievements */
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.2rem;
+}
+.achievement-card {
+  padding: 1.8rem;
+  transition: transform 0.35s var(--ease), border-color 0.3s;
+}
+.achievement-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(251, 191, 36, 0.45);
+}
+.achievement-stat {
+  display: block;
+  font-family: 'Sora', sans-serif;
+  font-size: 2.1rem;
+  font-weight: 800;
+  background: linear-gradient(120deg, #fbbf24, #f97316);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 0.5rem;
+}
+.achievement-card h3 { font-size: 1rem; margin-bottom: 0.5rem; }
+.achievement-card p { font-size: 0.9rem; margin: 0; }
+
 /* Timeline */
 .timeline { position: relative; padding-left: 2.2rem; }
 .timeline::before {
@@ -729,4 +774,5 @@ main, header, footer { position: relative; z-index: 2; }
 
   .hero-stats { gap: 1.4rem; }
   .zone { padding: 5rem 1.25rem; }
+  .brand { font-size: 1rem; }
 }
