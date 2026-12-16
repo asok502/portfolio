@@ -7,7 +7,7 @@
   --surface: rgba(255, 255, 255, 0.045);
   --surface-hover: rgba(255, 255, 255, 0.08);
   --border: rgba(255, 255, 255, 0.1);
-  --glass-bg: rgba(10, 10, 20, 0.74);
+  --glass-bg: rgba(8, 8, 15, 0.88);
 
   --text-primary: #f4f4f8;
   --text-muted: #a6a6bd;
@@ -73,6 +73,7 @@ img { max-width: 100%; display: block; }
   width: 100vw;
   height: 100vh;
   outline: none;
+  opacity: 0.8;
 }
 
 /* Shown instead of the canvas when WebGL is unavailable or the visitor
@@ -100,10 +101,10 @@ img { max-width: 100%; display: block; }
   pointer-events: none;
   background: linear-gradient(
     180deg,
-    rgba(4, 4, 10, 0.55) 0%,
-    rgba(4, 4, 10, 0.35) 20%,
-    rgba(4, 4, 10, 0.4) 60%,
-    rgba(4, 4, 10, 0.6) 100%
+    rgba(4, 4, 10, 0.72) 0%,
+    rgba(4, 4, 10, 0.55) 20%,
+    rgba(4, 4, 10, 0.6) 60%,
+    rgba(4, 4, 10, 0.78) 100%
   );
 }
 
@@ -147,13 +148,15 @@ img { max-width: 100%; display: block; }
 
 main, header, footer { position: relative; z-index: 3; }
 
-/* Glass panels -- content floating over the 3D scene */
+/* Glass panels -- content floating over the 3D scene. Blurred and nearly
+   opaque so every panel reads as solid, foreground content first. */
 .glass-panel {
   background: var(--glass-bg);
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(26px) saturate(150%);
+  -webkit-backdrop-filter: blur(26px) saturate(150%);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
+  box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.8);
 }
 
 /* ============================================================

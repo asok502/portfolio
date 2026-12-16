@@ -89,7 +89,7 @@ function runScene() {
   const curve = new THREE.CatmullRomCurve3(waypoints, false, 'catmullrom', 0.45);
 
   // ---- Starfield ----------------------------------------------------
-  const starCount = isSmallScreen ? 1300 : 3000;
+  const starCount = isSmallScreen ? 900 : 2000;
   const starGeo = new THREE.BufferGeometry();
   const starPos = new Float32Array(starCount * 3);
   const starColor = new Float32Array(starCount * 3);
@@ -111,8 +111,8 @@ function runScene() {
   starGeo.setAttribute('color', new THREE.BufferAttribute(starColor, 3));
   const starTex = makeRadialTexture('rgba(255,255,255,1)', 'rgba(255,255,255,0)');
   const starMat = new THREE.PointsMaterial({
-    size: 0.5,
-    opacity: 0.8,
+    size: 0.42,
+    opacity: 0.55,
     map: starTex,
     vertexColors: true,
     transparent: true,
@@ -124,13 +124,13 @@ function runScene() {
 
   // ---- Nebula clouds near each waypoint --------------------------------
   const nebulaSpecs = [
-    { pos: waypoints[0], color: ['rgba(139,92,246,0.3)', 'rgba(139,92,246,0)'], scale: 44 },
-    { pos: waypoints[1], color: ['rgba(167,139,250,0.26)', 'rgba(167,139,250,0)'], scale: 48 },
-    { pos: waypoints[2], color: ['rgba(34,211,238,0.26)', 'rgba(34,211,238,0)'], scale: 52 },
-    { pos: waypoints[3], color: ['rgba(236,72,153,0.2)', 'rgba(236,72,153,0)'], scale: 56 },
-    { pos: waypoints[4], color: ['rgba(99,102,241,0.24)', 'rgba(99,102,241,0)'], scale: 52 },
-    { pos: waypoints[5], color: ['rgba(251,191,36,0.22)', 'rgba(251,191,36,0)'], scale: 50 },
-    { pos: waypoints[6], color: ['rgba(94,234,212,0.26)', 'rgba(94,234,212,0)'], scale: 48 },
+    { pos: waypoints[0], color: ['rgba(139,92,246,0.18)', 'rgba(139,92,246,0)'], scale: 38 },
+    { pos: waypoints[1], color: ['rgba(167,139,250,0.16)', 'rgba(167,139,250,0)'], scale: 42 },
+    { pos: waypoints[2], color: ['rgba(34,211,238,0.16)', 'rgba(34,211,238,0)'], scale: 46 },
+    { pos: waypoints[3], color: ['rgba(236,72,153,0.13)', 'rgba(236,72,153,0)'], scale: 48 },
+    { pos: waypoints[4], color: ['rgba(99,102,241,0.15)', 'rgba(99,102,241,0)'], scale: 46 },
+    { pos: waypoints[5], color: ['rgba(251,191,36,0.14)', 'rgba(251,191,36,0)'], scale: 44 },
+    { pos: waypoints[6], color: ['rgba(94,234,212,0.16)', 'rgba(94,234,212,0)'], scale: 42 },
   ];
   const nebulae = nebulaSpecs.map((spec) => {
     const tex = makeRadialTexture(spec.color[0], spec.color[1]);
@@ -152,13 +152,13 @@ function runScene() {
   const planets = planetDefs.map((def) => {
     const tex = makeGradientSphereTexture(def.stops);
     const geo = new THREE.SphereGeometry(def.radius, 28, 28);
-    const mat = new THREE.MeshStandardMaterial({ map: tex, emissive: 0x100a20, emissiveIntensity: 0.5, roughness: 0.55, metalness: 0.1 });
+    const mat = new THREE.MeshStandardMaterial({ map: tex, emissive: 0x100a20, emissiveIntensity: 0.3, roughness: 0.6, metalness: 0.1 });
     const mesh = new THREE.Mesh(geo, mat);
     mesh.position.copy(projectsCenter).add(def.offset);
     scene.add(mesh);
 
     const ringGeo = new THREE.RingGeometry(def.radius * 1.5, def.radius * 1.7, 48);
-    const ringMat = new THREE.MeshBasicMaterial({ color: def.ring, transparent: true, opacity: 0.25, side: THREE.DoubleSide });
+    const ringMat = new THREE.MeshBasicMaterial({ color: def.ring, transparent: true, opacity: 0.16, side: THREE.DoubleSide });
     const ring = new THREE.Mesh(ringGeo, ringMat);
     ring.position.copy(mesh.position);
     ring.rotation.x = Math.PI / 2.4;
@@ -194,7 +194,7 @@ function runScene() {
     new THREE.Vector3(10, -5, -10),
   ];
   const nodePositions = nodeOffsets.map((o) => expCenter.clone().add(o));
-  const nodeGlow = makeRadialTexture('rgba(167,139,250,0.65)', 'rgba(167,139,250,0)');
+  const nodeGlow = makeRadialTexture('rgba(167,139,250,0.4)', 'rgba(167,139,250,0)');
   const timelineNodes = nodePositions.map((pos) => {
     const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: nodeGlow, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
     sprite.position.copy(pos);
@@ -209,7 +209,7 @@ function runScene() {
   // ---- Achievement badges (near the "achievements" waypoint) -------------
   const achCenter = waypoints[5];
   const badgeCount = 6;
-  const badgeGlow = makeRadialTexture('rgba(251,191,36,0.75)', 'rgba(251,191,36,0)');
+  const badgeGlow = makeRadialTexture('rgba(251,191,36,0.45)', 'rgba(251,191,36,0)');
   const achievementBadges = Array.from({ length: badgeCount }).map((_, i) => {
     const angle = (i / badgeCount) * Math.PI * 2;
     const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: badgeGlow, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
@@ -276,8 +276,8 @@ function runScene() {
     const lookAheadT = Math.min(smoothedT + 0.025, 1);
     const pos = curve.getPointAt(smoothedT);
     const lookAt = curve.getPointAt(lookAheadT).clone();
-    lookAt.x += mouse.x * 2.5;
-    lookAt.y += -mouse.y * 1.6;
+    lookAt.x += mouse.x * 1.1;
+    lookAt.y += -mouse.y * 0.7;
 
     camera.position.copy(pos);
     camera.lookAt(lookAt);
