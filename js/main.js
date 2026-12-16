@@ -1,6 +1,35 @@
 (() => {
   'use strict';
 
+  // Theme toggle (the initial theme is already set in <head> to avoid a flash)
+  const themeToggle = document.getElementById('themeToggle');
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const root = document.documentElement;
+      const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+  }
+
+  // 3D tilt on pointer move, for elements marked [data-tilt]. Mouse only —
+  // touch devices get the flat card with no tilt, since there's no hover.
+  const tiltEls = Array.from(document.querySelectorAll('[data-tilt]'));
+  tiltEls.forEach((el) => {
+    const max = Number(el.dataset.tiltMax || 8);
+    el.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const rect = el.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / rect.width - 0.5;
+      const py = (e.clientY - rect.top) / rect.height - 0.5;
+      el.style.transform = `perspective(900px) rotateX(${(-py * max).toFixed(2)}deg) rotateY(${(px * max).toFixed(2)}deg) translateZ(4px)`;
+    });
+    el.addEventListener('pointerleave', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      el.style.transform = '';
+    });
+  });
+
   // Footer year
   const yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
